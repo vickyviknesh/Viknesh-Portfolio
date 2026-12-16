@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viknesh H | .NET Backend Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:#050505;color:#ffffff;font:16px/1.7 Manrope,system-ui,sans-serif}
+canvas{position:fixed;inset:0;z-index:-1}
+h1,h2,h3{font-family:Syne,sans-serif;line-height:1.2}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:clamp(8px,3vw,32px);overflow-x:auto;padding:14px;background:#000000e6}
+nav a{color:#d6d6d6;text-decoration:none;font-size:14px}nav a:hover{color:#f5c451}
+section{max-width:1080px;margin:auto;padding:70px 20px 10px}
+h2{font-size:34px;margin-bottom:26px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:40px;min-height:88vh}.hero>div{flex:1 1 300px}
+h1{font-size:clamp(46px,8vw,88px)}.role1{font-size:22px;color:#f5c451;margin:8px 0 22px}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:12px 24px;background:#ffd97a;color:#050505;font-weight:600;text-decoration:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.hex{width:min(280px,70vw);aspect-ratio:.9;margin:0 auto 20px;position:relative;display:grid;place-items:center;font:700 80px Syne;background:linear-gradient(135deg,#f5c451,#ffffff,#ffd97a);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hex img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;clip-path:inherit}
+pre{background:#000000;border-radius:12px;padding:18px;font-size:13px;color:#f5c451;white-space:pre-wrap;min-height:128px;border-top:3px solid #f5c451}
+.box,.job,.layer{background:#111111ee;border:1px solid #f5c45138;border-radius:14px;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.lead{font-size:20px;max-width:70ch;margin-bottom:24px}
+.box{transition:.3s}.box:hover{transform:translateY(-8px);border-color:#ffd97a}
+.job{margin-bottom:30px}.job header h3{font-size:26px;color:#f5c451}.role{font-weight:600}time{color:#f5c451;font-size:14px}.hl{margin:10px 0 18px}
+.mod{background:#050505cc;border-radius:10px;padding:16px}.mod p{color:#d6d6d6;font-size:14px}h4{color:#f5c451}
+.flow{display:flex;flex-wrap:wrap;gap:6px 24px;margin:10px 0}
+.flow span{position:relative;font-size:12px;padding:4px 9px;border:1px solid #f5c45188;border-radius:6px;animation:glow 2.4s var(--d) infinite}
+.flow span+span:before{content:"";position:absolute;right:100%;top:50%;width:6px;height:6px;margin-top:-3px;background:#ffd97a;animation:mv .9s linear infinite}
+@keyframes mv{from{transform:translateX(-18px)}}@keyframes glow{20%{background:#f5c45140;box-shadow:0 0 14px #f5c451}}
+.layer{display:grid;grid-template-columns:150px 1fr;gap:12px;margin-bottom:12px;border-left:6px solid #ffffff}
+.tag{display:inline-block;margin:3px;padding:3px 11px;background:#f5c4511f;border-radius:6px;font-size:13px}
+footer{text-align:center;padding:40px}
+@media(max-width:600px){.layer{grid-template-columns:1fr}}
+.js .rv{opacity:0;transform:perspective(900px) rotateX(18deg) translateY(50px);transition:.8s}.js .rv.show{opacity:1;transform:none}
+.js .box.show:hover{transform:translateY(-8px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+h1 span{display:block;font-size:clamp(56px,11vw,130px);line-height:.95;background:linear-gradient(100deg,#f5c451 30%,#fff 50%,#f5c451 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+h1 .out{background:none;color:transparent;-webkit-text-stroke:2px #fff}
+@keyframes shine{to{background-position:-250% 0}}
+.stage{position:relative;height:460px;display:grid;place-items:center;perspective:900px}
+.card3d{position:relative;width:250px;height:330px;border-radius:130px 130px 18px 18px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(160deg,#f5c451,#6b4a0c);color:#000;font:800 80px Syne;box-shadow:0 0 80px #f5c45166,14px 14px 0 #fff;transition:transform .15s}
+.card3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ring{position:absolute;width:420px;height:420px;border:1px dashed #f5c45188;border-radius:50%;animation:spin 16s linear infinite}
+.ring.two{width:340px;height:340px;border-color:#ffffff55;animation:spin 11s linear infinite reverse}
+.ring b{position:absolute;left:50%;top:-14px;padding:2px 10px;background:#fff;color:#000;border-radius:20px;font-size:12px}.ring b+b{top:auto;bottom:-14px;background:#f5c451}
+@keyframes spin{to{rotate:360deg}}
+.band{overflow:hidden;background:#f5c451;color:#000;transform:rotate(-2deg) scale(1.03);font:800 22px Syne;padding:12px 0;white-space:nowrap}.band.rev{background:#fff;transform:rotate(1.5deg) scale(1.03)}
+.band div{display:flex;width:max-content;animation:run 22s linear infinite}.rev div{animation-direction:reverse}
+@keyframes run{to{transform:translateX(-50%)}}
+.job:nth-of-type(even){background:#fff;color:#0a0a0a}.job:nth-of-type(even) .mod{background:#f3f1ec}.job:nth-of-type(even) .mod p{color:#333}
+.job:nth-of-type(even) :is(header h3,h4,time){color:#80590a}.job:nth-of-type(even) .flow span{border-color:#80590a}
+.job{border-top:6px solid #f5c451;box-shadow:0 -14px 40px #000c}
+@media(min-width:900px) and (min-height:800px){.job{position:sticky;top:64px}}
+.btn{color:#000}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px at var(--mx,70%) var(--my,30%),#f5c45130,transparent)}
+@media(max-width:600px){.stage{transform:scale(.78);margin:-40px 0}}
+</style></head><body><canvas id="bg"></canvas>
+<nav><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<section class="hero"><div><h1><span>VIKNESH</span><span class="out"></span></h1><p class="role1">.NET Backend Developer<br>APIs, integrations, HRMS and payroll</p><a class="btn" href="resume.pdf" download>Download resume</a><a class="btn" href="#contact">Contact me</a></div>
+<div><div class="stage"><i class="ring"><b>C#</b><b>API</b></i><i class="ring two"><b>SQL</b><b>.NET</b></i><div class="card3d">VH<img src="./images/profile.png" alt="Viknesh H" onerror="this.remove()"></div></div><pre id="api"></pre></div></section>
+<div class="band"><div><span>C# ✦ ASP.NET CORE ✦ WEB API ✦ SQL SERVER ✦ ZOHO CRM ✦ PAYROLL ✦ HRMS ✦&nbsp;</span><span>C# ✦ ASP.NET CORE ✦ WEB API ✦ SQL SERVER ✦ ZOHO CRM ✦ PAYROLL ✦ HRMS ✦&nbsp;</span></div></div><div class="band rev"><div><span>C# ✦ ASP.NET CORE ✦ WEB API ✦ SQL SERVER ✦ ZOHO CRM ✦ PAYROLL ✦ HRMS ✦&nbsp;</span><span>C# ✦ ASP.NET CORE ✦ WEB API ✦ SQL SERVER ✦ ZOHO CRM ✦ PAYROLL ✦ HRMS ✦&nbsp;</span></div></div>
+<section id="about"><h2>About me</h2><p class="lead">I’m a Chennai-based backend developer with 3.5+ years in C#, ASP.NET Core, Web API and SQL Server. I build the systems behind HR, payroll, CRM and travel operations, and connect them so data moves on its own instead of being typed twice.</p><div class="grid"><div class="box rv"><h3>API integration</h3><p>Zoho CRM, third-party APIs, WhatsApp, email and push notifications.</p></div><div class="box rv"><h3>HRMS and payroll</h3><p>Attendance, leave, approvals, payslips and payroll data sharing.</p></div><div class="box rv"><h3>Data and SQL</h3><p>Stored procedures, query tuning, migration and SQL Server to PostgreSQL sync.</p></div><div class="box rv"><h3>Delivery</h3><p>Requirement analysis, functional specs, code review and Agile teamwork.</p></div></div></section>
+<section id="experience"><h2>Work experience</h2><article class="job rv"><header><h3>Kalyanamalai Pvt Ltd</h3><p class="role">.NET Developer</p><time>May 2026 – Present</time></header><p class="hl">Connects the web application with CRM, messaging and databases.</p><div class="grid"><div class="mod"><h4>Zoho CRM integration</h4><div class="flow"><span style="--d:0.0s">Web app</span><span style="--d:0.4s">REST API</span><span style="--d:0.8s">Zoho CRM</span></div><p>Pushes lead data automatically, so no one types leads by hand.</p></div><div class="mod"><h4>WhatsApp and email templates</h4><div class="flow"><span style="--d:0.0s">Lead event</span><span style="--d:0.4s">Template</span><span style="--d:0.8s">WhatsApp / Email</span></div><p>Sends templated messages automatically on lead updates and status changes.</p></div><div class="mod"><h4>Third-party API sync</h4><div class="flow"><span style="--d:0.0s">SQL Server</span><span style="--d:0.4s">API mapping</span><span style="--d:0.8s">PostgreSQL</span></div><p>Maps API fields to columns to keep backend and frontend data consistent.</p></div><div class="mod"><h4>Admin Portal</h4><div class="flow"><span style="--d:0.0s">Requirement</span><span style="--d:0.4s">Screen</span><span style="--d:0.8s">Release</span></div><p>Builds and enhances modules with C#, ASP.NET and SQL Server.</p></div></div></article><article class="job rv"><header><h3>Saneforce</h3><p class="role">.NET Backend Developer</p><time>Sep 2024 – May 2026</time></header><p class="hl">Built HRMS and payroll: web modules, app APIs and daily data sharing.</p><div class="grid"><div class="mod"><h4>HRMS workflow</h4><div class="flow"><span style="--d:0.0s">Request</span><span style="--d:0.4s">Approve / Reject</span><span style="--d:0.8s">Audit log</span></div><p>Attendance, Leave and WFH/OD with multi-stage approvals.</p></div><div class="mod"><h4>Payroll</h4><div class="flow"><span style="--d:0.0s">Attendance</span><span style="--d:0.4s">Payroll</span><span style="--d:0.8s">Payslip</span></div><p>Payroll module, month-wise and full-year payslip reports, LINQ and stored procedure validation.</p></div><div class="mod"><h4>App APIs</h4><div class="flow"><span style="--d:0.0s">Android / iOS / Desktop</span><span style="--d:0.4s">Token auth</span><span style="--d:0.8s">Web API</span></div><p>Secure APIs for attendance, forms and declarations, with FCM push alerts.</p></div><div class="mod"><h4>Daily payroll data sharing</h4><div class="flow"><span style="--d:0.0s">Payroll DB</span><span style="--d:0.4s">Sync API</span><span style="--d:0.8s">Pharma team software</span></div><p>Sends payroll data every day to the pharma team’s separate software.</p></div></div></article><article class="job rv"><header><h3>Preethi Kitchen Appliances</h3><p class="role">.NET Software Engineer</p><time>Mar 2023 – Jun 2024</time></header><p class="hl">Built travel, distribution and support systems for company users.</p><div class="grid"><div class="mod"><h4>VTMS travel portal</h4><div class="flow"><span style="--d:0.0s">Employee</span><span style="--d:0.4s">Ticket booking</span><span style="--d:0.8s">Travel team</span></div><p>Portal where company employees request and book travel tickets.</p></div><div class="mod"><h4>VDMS distribution</h4><div class="flow"><span style="--d:0.0s">Distributor data</span><span style="--d:0.4s">VDMS</span><span style="--d:0.8s">Third-party sites</span></div><p>Manages company distribution data and checks it across third-party web sites.</p></div><div class="mod"><h4>Ticketing system</h4><div class="flow"><span style="--d:0.0s">Issue</span><span style="--d:0.4s">Assign</span><span style="--d:0.8s">Resolve</span></div><p>Issue tracking on ASP.NET and SQL Server.</p></div><div class="mod"><h4>Data migration</h4><div class="flow"><span style="--d:0.0s">Legacy DB</span><span style="--d:0.4s">New schema</span><span style="--d:0.8s">Zero loss</span></div><p>Migrated legacy data and tuned joins and indexes for faster screens.</p></div></div></article><article class="job rv"><header><h3>Allsec Technologies</h3><p class="role">Software Engineer Trainee</p><time>Apr 2022 – Oct 2022</time></header><p class="hl">Started with payroll and registration systems.</p><div class="grid"><div class="mod"><h4>Payroll forms</h4><div class="flow"><span style="--d:0.0s">WPF / Web Forms</span><span style="--d:0.4s">ADO.NET</span><span style="--d:0.8s">SQL Server</span></div><p>Built forms, ran audits and backups, and optimized slow queries.</p></div></div></article></section>
+<section id="skills"><h2>Skills across the stack</h2><div class="layer rv"><h3>Client</h3><div><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">jQuery</span><span class="tag">AJAX</span><span class="tag">WPF</span><span class="tag">Web Forms</span></div></div><div class="layer rv"><h3>API</h3><div><span class="tag">ASP.NET Web API</span><span class="tag">REST</span><span class="tag">Token auth</span><span class="tag">Zoho CRM</span><span class="tag">FCM</span><span class="tag">Swagger</span><span class="tag">Postman</span></div></div><div class="layer rv"><h3>Application</h3><div><span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">MVC</span><span class="tag">Entity Framework</span><span class="tag">LINQ</span><span class="tag">ADO.NET</span><span class="tag">OOP</span></div></div><div class="layer rv"><h3>Data</h3><div><span class="tag">SQL Server</span><span class="tag">PostgreSQL</span><span class="tag">T-SQL</span><span class="tag">Stored procedures</span><span class="tag">Indexing</span><span class="tag">Data sync</span></div></div><div class="layer rv"><h3>Tools</h3><div><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Visual Studio</span><span class="tag">SSMS</span><span class="tag">pgAdmin</span></div></div></section>
+<section id="contact"><h2>Let’s talk</h2><p class="lead">Open to .NET and backend developer roles in Chennai.</p><a class="btn" href="mailto:vikneshv461@gmail.com">vikneshv461@gmail.com</a><a class="btn" href="tel:+918939289564">+91 89392 89564</a></section>
+<footer>Viknesh H, 47 Balaji Nagar Redhills Main Road, Chennai</footer>
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.04});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,api=document.getElementById('api');
+const calls=['POST /api/leads\n→ Zoho CRM updated\n→ WhatsApp + email sent\n200 OK','GET /api/payslip?month=12\n→ token verified\n→ report generated\n200 OK','POST /api/leave/approve\n→ audit log saved\n→ push notification sent\n200 OK'];
+let n=0,i=0;function type(){const t=calls[n];api.textContent=t.slice(0,++i);if(i<t.length)setTimeout(type,30);else if(!calm)setTimeout(()=>{n=(n+1)%calls.length;i=0;type()},2000)}
+if(calm)api.textContent=calls[0];else type();
+const c=document.getElementById('bg'),x=c.getContext('2d');let W,H,P;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(110,W/11)},()=>[Math.random()*W,Math.random()*H,(Math.random()-.5)*.6,(Math.random()-.5)*.6])}
+size();addEventListener('resize',size);
+function draw(){x.clearRect(0,0,W,H);x.fillStyle='#f5c451';P.forEach((p,i)=>{p[0]=(p[0]+p[2]+W)%W;p[1]=(p[1]+p[3]+H)%H;x.fillRect(p[0],p[1],2.5,2.5);for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<110){x.strokeStyle=`rgba(245,196,81,${(1-d/110)*.35})`;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}}});if(!calm)requestAnimationFrame(draw)}
+draw();
+
+const card=document.querySelector('.card3d');
+if(!calm)addEventListener('pointermove',e=>{document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px');card.style.transform=`rotateY(${(e.clientX/innerWidth-.5)*24}deg) rotateX(${(.5-e.clientY/innerHeight)*18}deg)`});
+</script></body></html>
