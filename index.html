@@ -1,80 +1,698 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viknesh H | .NET Backend Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{background:#050505;color:#ffffff;font:16px/1.7 Manrope,system-ui,sans-serif}
-canvas{position:fixed;inset:0;z-index:-1}
-h1,h2,h3{font-family:Syne,sans-serif;line-height:1.2}
-nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:clamp(8px,3vw,32px);overflow-x:auto;padding:14px;background:#000000e6}
-nav a{color:#d6d6d6;text-decoration:none;font-size:14px}nav a:hover{color:#f5c451}
-section{max-width:1080px;margin:auto;padding:70px 20px 10px}
-h2{font-size:34px;margin-bottom:26px}
-.hero{display:flex;flex-wrap:wrap;align-items:center;gap:40px;min-height:88vh}.hero>div{flex:1 1 300px}
-h1{font-size:clamp(46px,8vw,88px)}.role1{font-size:22px;color:#f5c451;margin:8px 0 22px}
-.btn{display:inline-block;margin:4px 8px 4px 0;padding:12px 24px;background:#ffd97a;color:#050505;font-weight:600;text-decoration:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
-.hex{width:min(280px,70vw);aspect-ratio:.9;margin:0 auto 20px;position:relative;display:grid;place-items:center;font:700 80px Syne;background:linear-gradient(135deg,#f5c451,#ffffff,#ffd97a);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.hex img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;clip-path:inherit}
-pre{background:#000000;border-radius:12px;padding:18px;font-size:13px;color:#f5c451;white-space:pre-wrap;min-height:128px;border-top:3px solid #f5c451}
-.box,.job,.layer{background:#111111ee;border:1px solid #f5c45138;border-radius:14px;padding:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.lead{font-size:20px;max-width:70ch;margin-bottom:24px}
-.box{transition:.3s}.box:hover{transform:translateY(-8px);border-color:#ffd97a}
-.job{margin-bottom:30px}.job header h3{font-size:26px;color:#f5c451}.role{font-weight:600}time{color:#f5c451;font-size:14px}.hl{margin:10px 0 18px}
-.mod{background:#050505cc;border-radius:10px;padding:16px}.mod p{color:#d6d6d6;font-size:14px}h4{color:#f5c451}
-.flow{display:flex;flex-wrap:wrap;gap:6px 24px;margin:10px 0}
-.flow span{position:relative;font-size:12px;padding:4px 9px;border:1px solid #f5c45188;border-radius:6px;animation:glow 2.4s var(--d) infinite}
-.flow span+span:before{content:"";position:absolute;right:100%;top:50%;width:6px;height:6px;margin-top:-3px;background:#ffd97a;animation:mv .9s linear infinite}
-@keyframes mv{from{transform:translateX(-18px)}}@keyframes glow{20%{background:#f5c45140;box-shadow:0 0 14px #f5c451}}
-.layer{display:grid;grid-template-columns:150px 1fr;gap:12px;margin-bottom:12px;border-left:6px solid #ffffff}
-.tag{display:inline-block;margin:3px;padding:3px 11px;background:#f5c4511f;border-radius:6px;font-size:13px}
-footer{text-align:center;padding:40px}
-@media(max-width:600px){.layer{grid-template-columns:1fr}}
-.js .rv{opacity:0;transform:perspective(900px) rotateX(18deg) translateY(50px);transition:.8s}.js .rv.show{opacity:1;transform:none}
-.js .box.show:hover{transform:translateY(-8px)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
-h1 span{display:block;font-size:clamp(56px,11vw,130px);line-height:.95;background:linear-gradient(100deg,#f5c451 30%,#fff 50%,#f5c451 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
-h1 .out{background:none;color:transparent;-webkit-text-stroke:2px #fff}
-@keyframes shine{to{background-position:-250% 0}}
-.stage{position:relative;height:460px;display:grid;place-items:center;perspective:900px}
-.card3d{position:relative;width:250px;height:330px;border-radius:130px 130px 18px 18px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(160deg,#f5c451,#6b4a0c);color:#000;font:800 80px Syne;box-shadow:0 0 80px #f5c45166,14px 14px 0 #fff;transition:transform .15s}
-.card3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ring{position:absolute;width:420px;height:420px;border:1px dashed #f5c45188;border-radius:50%;animation:spin 16s linear infinite}
-.ring.two{width:340px;height:340px;border-color:#ffffff55;animation:spin 11s linear infinite reverse}
-.ring b{position:absolute;left:50%;top:-14px;padding:2px 10px;background:#fff;color:#000;border-radius:20px;font-size:12px}.ring b+b{top:auto;bottom:-14px;background:#f5c451}
-@keyframes spin{to{rotate:360deg}}
-.band{overflow:hidden;background:#f5c451;color:#000;transform:rotate(-2deg) scale(1.03);font:800 22px Syne;padding:12px 0;white-space:nowrap}.band.rev{background:#fff;transform:rotate(1.5deg) scale(1.03)}
-.band div{display:flex;width:max-content;animation:run 22s linear infinite}.rev div{animation-direction:reverse}
-@keyframes run{to{transform:translateX(-50%)}}
-.job:nth-of-type(even){background:#fff;color:#0a0a0a}.job:nth-of-type(even) .mod{background:#f3f1ec}.job:nth-of-type(even) .mod p{color:#333}
-.job:nth-of-type(even) :is(header h3,h4,time){color:#80590a}.job:nth-of-type(even) .flow span{border-color:#80590a}
-.job{border-top:6px solid #f5c451;box-shadow:0 -14px 40px #000c}
-@media(min-width:900px) and (min-height:800px){.job{position:sticky;top:64px}}
-.btn{color:#000}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px at var(--mx,70%) var(--my,30%),#f5c45130,transparent)}
-@media(max-width:600px){.stage{transform:scale(.78);margin:-40px 0}}
-</style></head><body><canvas id="bg"></canvas>
-<nav><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-<section class="hero"><div><h1><span>VIKNESH</span><span class="out"></span></h1><p class="role1">.NET Backend Developer<br>APIs, integrations, HRMS and payroll</p><a class="btn" href="./Pdf/Viknesh_H_DotNet_Developer_Resume (1).pdf" download>Download resume</a><a class="btn" href="#contact">Contact me</a></div>
-<div><div class="stage"><i class="ring"><b>C#</b><b>API</b></i><i class="ring two"><b>SQL</b><b>.NET</b></i><div class="card3d">VH<img src="./images/profile.png" alt="Viknesh H" onerror="this.remove()"></div></div><pre id="api"></pre></div></section>
-<div class="band"><div><span>C# ✦ ASP.NET CORE ✦ WEB API ✦ SQL SERVER ✦ ZOHO CRM ✦ PAYROLL ✦ HRMS ✦&nbsp;</span><span>C# ✦ ASP.NET CORE ✦ WEB API ✦ SQL SERVER ✦ ZOHO CRM ✦ PAYROLL ✦ HRMS ✦&nbsp;</span></div></div><div class="band rev"><div><span>C# ✦ ASP.NET CORE ✦ WEB API ✦ SQL SERVER ✦ ZOHO CRM ✦ PAYROLL ✦ HRMS ✦&nbsp;</span><span>C# ✦ ASP.NET CORE ✦ WEB API ✦ SQL SERVER ✦ ZOHO CRM ✦ PAYROLL ✦ HRMS ✦&nbsp;</span></div></div>
-<section id="about"><h2>About me</h2><p class="lead">I’m a Chennai-based backend developer with 3.5+ years in C#, ASP.NET Core, Web API and SQL Server. I build the systems behind HR, payroll, CRM and travel operations, and connect them so data moves on its own instead of being typed twice.</p><div class="grid"><div class="box rv"><h3>API integration</h3><p>Zoho CRM, third-party APIs, WhatsApp, email and push notifications.</p></div><div class="box rv"><h3>HRMS and payroll</h3><p>Attendance, leave, approvals, payslips and payroll data sharing.</p></div><div class="box rv"><h3>Data and SQL</h3><p>Stored procedures, query tuning, migration and SQL Server to PostgreSQL sync.</p></div><div class="box rv"><h3>Delivery</h3><p>Requirement analysis, functional specs, code review and Agile teamwork.</p></div></div></section>
-<section id="experience"><h2>Work experience</h2><article class="job rv"><header><h3>Kalyanamalai Pvt Ltd</h3><p class="role">.NET Developer</p><time>May 2026 – Present</time></header><p class="hl">Connects the web application with CRM, messaging and databases.</p><div class="grid"><div class="mod"><h4>Zoho CRM integration</h4><div class="flow"><span style="--d:0.0s">Web app</span><span style="--d:0.4s">REST API</span><span style="--d:0.8s">Zoho CRM</span></div><p>Pushes lead data automatically, so no one types leads by hand.</p></div><div class="mod"><h4>WhatsApp and email templates</h4><div class="flow"><span style="--d:0.0s">Lead event</span><span style="--d:0.4s">Template</span><span style="--d:0.8s">WhatsApp / Email</span></div><p>Sends templated messages automatically on lead updates and status changes.</p></div><div class="mod"><h4>Third-party API sync</h4><div class="flow"><span style="--d:0.0s">SQL Server</span><span style="--d:0.4s">API mapping</span><span style="--d:0.8s">PostgreSQL</span></div><p>Maps API fields to columns to keep backend and frontend data consistent.</p></div><div class="mod"><h4>Admin Portal</h4><div class="flow"><span style="--d:0.0s">Requirement</span><span style="--d:0.4s">Screen</span><span style="--d:0.8s">Release</span></div><p>Builds and enhances modules with C#, ASP.NET and SQL Server.</p></div></div></article><article class="job rv"><header><h3>Saneforce</h3><p class="role">.NET Backend Developer</p><time>Sep 2024 – May 2026</time></header><p class="hl">Built HRMS and payroll: web modules, app APIs and daily data sharing.</p><div class="grid"><div class="mod"><h4>HRMS workflow</h4><div class="flow"><span style="--d:0.0s">Request</span><span style="--d:0.4s">Approve / Reject</span><span style="--d:0.8s">Audit log</span></div><p>Attendance, Leave and WFH/OD with multi-stage approvals.</p></div><div class="mod"><h4>Payroll</h4><div class="flow"><span style="--d:0.0s">Attendance</span><span style="--d:0.4s">Payroll</span><span style="--d:0.8s">Payslip</span></div><p>Payroll module, month-wise and full-year payslip reports, LINQ and stored procedure validation.</p></div><div class="mod"><h4>App APIs</h4><div class="flow"><span style="--d:0.0s">Android / iOS / Desktop</span><span style="--d:0.4s">Token auth</span><span style="--d:0.8s">Web API</span></div><p>Secure APIs for attendance, forms and declarations, with FCM push alerts.</p></div><div class="mod"><h4>Daily payroll data sharing</h4><div class="flow"><span style="--d:0.0s">Payroll DB</span><span style="--d:0.4s">Sync API</span><span style="--d:0.8s">Pharma team software</span></div><p>Sends payroll data every day to the pharma team’s separate software.</p></div></div></article><article class="job rv"><header><h3>Preethi Kitchen Appliances</h3><p class="role">.NET Software Engineer</p><time>Mar 2023 – Jun 2024</time></header><p class="hl">Built travel, distribution and support systems for company users.</p><div class="grid"><div class="mod"><h4>VTMS travel portal</h4><div class="flow"><span style="--d:0.0s">Employee</span><span style="--d:0.4s">Ticket booking</span><span style="--d:0.8s">Travel team</span></div><p>Portal where company employees request and book travel tickets.</p></div><div class="mod"><h4>VDMS distribution</h4><div class="flow"><span style="--d:0.0s">Distributor data</span><span style="--d:0.4s">VDMS</span><span style="--d:0.8s">Third-party sites</span></div><p>Manages company distribution data and checks it across third-party web sites.</p></div><div class="mod"><h4>Ticketing system</h4><div class="flow"><span style="--d:0.0s">Issue</span><span style="--d:0.4s">Assign</span><span style="--d:0.8s">Resolve</span></div><p>Issue tracking on ASP.NET and SQL Server.</p></div><div class="mod"><h4>Data migration</h4><div class="flow"><span style="--d:0.0s">Legacy DB</span><span style="--d:0.4s">New schema</span><span style="--d:0.8s">Zero loss</span></div><p>Migrated legacy data and tuned joins and indexes for faster screens.</p></div></div></article><article class="job rv"><header><h3>Allsec Technologies</h3><p class="role">Software Engineer Trainee</p><time>Apr 2022 – Oct 2022</time></header><p class="hl">Started with payroll and registration systems.</p><div class="grid"><div class="mod"><h4>Payroll forms</h4><div class="flow"><span style="--d:0.0s">WPF / Web Forms</span><span style="--d:0.4s">ADO.NET</span><span style="--d:0.8s">SQL Server</span></div><p>Built forms, ran audits and backups, and optimized slow queries.</p></div></div></article></section>
-<section id="skills"><h2>Skills across the stack</h2><div class="layer rv"><h3>Client</h3><div><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">jQuery</span><span class="tag">AJAX</span><span class="tag">WPF</span><span class="tag">Web Forms</span></div></div><div class="layer rv"><h3>API</h3><div><span class="tag">ASP.NET Web API</span><span class="tag">REST</span><span class="tag">Token auth</span><span class="tag">Zoho CRM</span><span class="tag">FCM</span><span class="tag">Swagger</span><span class="tag">Postman</span></div></div><div class="layer rv"><h3>Application</h3><div><span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">MVC</span><span class="tag">Entity Framework</span><span class="tag">LINQ</span><span class="tag">ADO.NET</span><span class="tag">OOP</span></div></div><div class="layer rv"><h3>Data</h3><div><span class="tag">SQL Server</span><span class="tag">PostgreSQL</span><span class="tag">T-SQL</span><span class="tag">Stored procedures</span><span class="tag">Indexing</span><span class="tag">Data sync</span></div></div><div class="layer rv"><h3>Tools</h3><div><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Visual Studio</span><span class="tag">SSMS</span><span class="tag">pgAdmin</span></div></div></section>
-<section id="contact"><h2>Let’s talk</h2><p class="lead">Open to .NET and backend developer roles in Chennai.</p><a class="btn" href="mailto:vikneshv461@gmail.com">vikneshv461@gmail.com</a><a class="btn" href="tel:+918939289564">+91 89392 89564</a></section>
-<footer>Viknesh H, 47 Balaji Nagar Redhills Main Road, Chennai</footer>
-<script>
-document.documentElement.classList.add('js');
-const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.04});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,api=document.getElementById('api');
-const calls=['POST /api/leads\n→ Zoho CRM updated\n→ WhatsApp + email sent\n200 OK','GET /api/payslip?month=12\n→ token verified\n→ report generated\n200 OK','POST /api/leave/approve\n→ audit log saved\n→ push notification sent\n200 OK'];
-let n=0,i=0;function type(){const t=calls[n];api.textContent=t.slice(0,++i);if(i<t.length)setTimeout(type,30);else if(!calm)setTimeout(()=>{n=(n+1)%calls.length;i=0;type()},2000)}
-if(calm)api.textContent=calls[0];else type();
-const c=document.getElementById('bg'),x=c.getContext('2d');let W,H,P;
-function size(){W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(110,W/11)},()=>[Math.random()*W,Math.random()*H,(Math.random()-.5)*.6,(Math.random()-.5)*.6])}
-size();addEventListener('resize',size);
-function draw(){x.clearRect(0,0,W,H);x.fillStyle='#f5c451';P.forEach((p,i)=>{p[0]=(p[0]+p[2]+W)%W;p[1]=(p[1]+p[3]+H)%H;x.fillRect(p[0],p[1],2.5,2.5);for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<110){x.strokeStyle=`rgba(245,196,81,${(1-d/110)*.35})`;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}}});if(!calm)requestAnimationFrame(draw)}
-draw();
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Viknesh H | .NET Backend Developer · C#, ASP.NET Core, Web API, SQL Server</title>
+  <meta name="description" content="Viknesh H is a Chennai-based .NET Backend Developer with 3.5+ years of experience in C#, ASP.NET Core, ASP.NET Web API, Entity Framework and SQL Server, building payroll, HRMS, CRM-integrated and enterprise systems.">
+  <meta name="theme-color" content="#07080d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Viknesh H | .NET Backend Developer">
+  <meta property="og:description" content="3.5+ years building secure Web APIs, SQL Server databases and third-party integrations with C# and ASP.NET Core.">
+  <meta property="og:image" content="images/profile.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="images/profile.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Viknesh H","jobTitle":".NET Backend Developer","email":"mailto:vikneshv461@gmail.com","telephone":"+918939289564","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"knowsAbout":["C#","ASP.NET Core","ASP.NET Web API","SQL Server","Entity Framework","PostgreSQL","Zoho CRM"],"url":"https://vickyviknesh.github.io/Viknesh-Portfolio/"}</script>
+</head>
+<body>
 
-const card=document.querySelector('.card3d');
-if(!calm)addEventListener('pointermove',e=>{document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px');card.style.transform=`rotateY(${(e.clientX/innerWidth-.5)*24}deg) rotateX(${(.5-e.clientY/innerHeight)*18}deg)`});
-</script></body></html>
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-icon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b82ff"/><stop offset=".55" stop-color="#e07ad0"/><stop offset="1" stop-color="#ffb65e"/></linearGradient>
+  </defs>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0V8ZM12 16.5V21"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-7.5 7.5a2.1 2.1 0 0 1-3-3L18 10l-1.3-1.3a4 4 0 0 1-5-5L14 6Z"/><path d="m3 21 6-6M5 3l3 3-2 2-3-3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2ZM10 21h4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-3 4-9.5 5"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.5 3.5 3 6.5 6 8M11 5c-.5 3.5-3 6.5-6.5 8M13 21l4-9 4 9M14.5 18h5"/></symbol>
+</svg>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-mark"><span>V</span><span>H</span></div>
+  <div class="loader-bar"><i></i></div>
+  <p class="loader-txt">GET /portfolio <b>200 OK</b></p>
+</div>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="grid-lines"></div>
+  <canvas id="bg"></canvas>
+  <div class="spot"></div>
+  <div class="grain"></div>
+</div>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="#home" aria-label="Viknesh H, back to top">
+      <span class="brand-mark">VH</span>
+      <span class="brand-txt">Viknesh H<small>.NET Backend Developer</small></span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
+      <span class="nav-ind" aria-hidden="true"></span>
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#skills" data-nav="skills">Skills</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#education" data-nav="education">Education</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <a class="nav-cta-m btn btn-primary" href="Pdf/Viknesh_H_DotNet_Developer_Resume (1).pdf" download>Download resume</a>
+    </nav>
+    <a class="nav-cta btn btn-ghost btn-sm" href="Pdf/Viknesh_H_DotNet_Developer_Resume (1).pdf" download><svg class="ic"><use href="#i-download"/></svg>Resume</a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home" data-section="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="status intro" style="--i:0"><span class="dot"></span>Open to .NET &amp; backend roles · Chennai</p>
+      <h1 class="intro" style="--i:1">
+        <span class="h1-name">Viknesh H</span>
+        <span class="h1-role grad-text">.NET Backend<br>Developer</span>
+      </h1>
+      <p class="typed intro" style="--i:2"><span class="mono prompt">&gt;</span> <span class="mono">building</span> <span class="typed-word" id="typed">secure Web APIs with ASP.NET Core</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="hero-lead intro" style="--i:3">I have <strong>3.5+ years</strong> of experience designing, building and maintaining <strong>C#</strong>, <strong>ASP.NET Core</strong> and <strong>SQL Server</strong> applications for payroll, HRMS, CRM and enterprise operations. I write clean <strong>Web APIs</strong>, design reliable databases and connect systems so data moves on its own instead of being typed in twice.</p>
+      <div class="hero-actions intro" style="--i:4">
+        <a class="btn btn-primary magnetic" href="Pdf/Viknesh_H_DotNet_Developer_Resume (1).pdf" download><svg class="ic"><use href="#i-download"/></svg>Download resume</a>
+        <a class="btn btn-ghost magnetic" href="#contact">Contact me<svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="hero-stats intro" style="--i:5">
+        <li><b data-count="3.5" data-suffix="+">3.5+</b><span>Years in .NET</span></li>
+        <li><b data-count="4">4</b><span>Companies</span></li>
+        <li><b data-count="4">4</b><span>Core HR &amp; payroll modules</span></li>
+        <li><b data-count="2">2</b><span>DB engines: SQL Server and PostgreSQL</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-visual intro" style="--i:2">
+      <div class="stage">
+        <i class="ring r1"><b>C#</b><b>API</b></i>
+        <i class="ring r2"><b>SQL</b><b>.NET</b></i>
+        <div class="portrait gborder spin">
+          <picture>
+            <source srcset="images/profile.webp" type="image/webp">
+            <img src="images/profile.jpg" alt="Viknesh H, .NET Backend Developer" width="560" height="700" fetchpriority="high" onerror="this.closest('picture').remove()">
+          </picture>
+          <span class="portrait-fallback">VH</span>
+        </div>
+        <div class="float-chip fc1"><svg class="ic"><use href="#i-shield"/></svg>Token-secured APIs</div>
+        <div class="float-chip fc2"><span class="ok">200</span> OK · Zoho CRM synced</div>
+        <div class="float-chip fc3"><svg class="ic"><use href="#i-db"/></svg>SQL Server → PostgreSQL</div>
+      </div>
+      <div class="console glass">
+        <div class="console-bar"><i></i><i></i><i></i><span>api.request.log</span></div>
+        <pre id="api" aria-live="off"></pre>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
+</section>
+
+<div class="bands" aria-hidden="true">
+  <div class="band"><div><span>C# ✦ ASP.NET CORE ✦ WEB API ✦ SQL SERVER ✦ ENTITY FRAMEWORK ✦ ZOHO CRM ✦ PAYROLL ✦ HRMS ✦&nbsp;</span><span>C# ✦ ASP.NET CORE ✦ WEB API ✦ SQL SERVER ✦ ENTITY FRAMEWORK ✦ ZOHO CRM ✦ PAYROLL ✦ HRMS ✦&nbsp;</span></div></div>
+  <div class="band rev"><div><span>REST APIS ✦ LINQ ✦ STORED PROCEDURES ✦ POSTGRESQL ✦ FCM ✦ POSTMAN ✦ SWAGGER ✦ GITHUB ✦&nbsp;</span><span>REST APIS ✦ LINQ ✦ STORED PROCEDURES ✦ POSTGRESQL ✦ FCM ✦ POSTMAN ✦ SWAGGER ✦ GITHUB ✦&nbsp;</span></div></div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about" data-section="about">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <p class="eyebrow"><span>01</span>About me</p>
+      <h2>I build the backend <span class="grad-text">behind everyday business.</span></h2>
+    </header>
+
+    <div class="about-grid">
+      <div class="about-copy rv">
+        <p class="lead">I’m a .NET Backend Developer based in Chennai. For more than 3.5 years I have built and maintained the systems that HR, payroll, CRM, travel and distribution teams use every day.</p>
+        <p>Most of my work is on the <strong>server side</strong>. I write <strong>C#</strong> business logic in <strong>ASP.NET Core, MVC, Web Forms and WPF</strong>, and I expose it through secure <strong>RESTful Web APIs</strong> for web, Android and iOS clients. I also connect applications with <strong>third-party services</strong> such as Zoho CRM, Firebase Cloud Messaging, email and messaging providers.</p>
+        <p>Data is the other half of my work. I design <strong>SQL Server</strong> schemas, write stored procedures and T-SQL, use <strong>Entity Framework</strong> and <strong>LINQ</strong>, and keep data consistent when it moves between systems, including SQL Server to PostgreSQL.</p>
+        <p>I’m comfortable picking up <strong>existing applications</strong>: reading unfamiliar code, finding the root cause of a bug, tuning slow queries, and shipping improvements without breaking what already works.</p>
+      </div>
+
+      <aside class="facts glass rv" style="--i:1">
+        <h3>Quick facts</h3>
+        <dl>
+          <div><dt>Role</dt><dd>.NET Backend Developer</dd></div>
+          <div><dt>Experience</dt><dd>3.5+ years · 4 companies</dd></div>
+          <div><dt>Core stack</dt><dd>C#, ASP.NET Core, Web API, SQL Server</dd></div>
+          <div><dt>Domains</dt><dd>HRMS, payroll, CRM, travel and distribution</dd></div>
+          <div><dt>Location</dt><dd>Redhills, Chennai, India</dd></div>
+          <div><dt>Languages</dt><dd>Tamil (native), English (professional)</dd></div>
+        </dl>
+        <a class="btn btn-ghost btn-sm" href="#contact">Get in touch<svg class="ic"><use href="#i-arrow"/></svg></a>
+      </aside>
+    </div>
+
+    <ul class="what-grid">
+      <li class="what glass rv" style="--i:0"><svg class="ic-lg"><use href="#i-code"/></svg><h3>.NET application development</h3><p>Web applications and modules in C#, ASP.NET Core and MVC, from master screens to transaction workflows.</p></li>
+      <li class="what glass rv" style="--i:1"><svg class="ic-lg"><use href="#i-plug"/></svg><h3>REST APIs and integrations</h3><p>Token-secured Web APIs for mobile apps, plus Zoho CRM, FCM and third-party API integrations.</p></li>
+      <li class="what glass rv" style="--i:2"><svg class="ic-lg"><use href="#i-db"/></svg><h3>Database design and SQL</h3><p>Schemas, stored procedures, joins, indexing and Entity Framework data access.</p></li>
+      <li class="what glass rv" style="--i:3"><svg class="ic-lg"><use href="#i-search"/></svg><h3>Debugging and performance</h3><p>Root-cause analysis in existing code, query tuning and safe enhancements to live systems.</p></li>
+    </ul>
+
+    <div class="approach-quote glass rv">
+      <svg class="ic-lg"><use href="#i-bolt"/></svg>
+      <p><strong>How I solve problems:</strong> first I understand the business process, then I model the data properly and build the smallest reliable change that fixes the real issue. After that I test it with real requests and leave it documented, so the next developer can maintain it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section" id="skills" data-section="skills">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <p class="eyebrow"><span>02</span>Technical skills</p>
+      <h2>A backend toolkit <span class="grad-text">built in production.</span></h2>
+      <p class="sec-sub">I use these technologies daily across APIs, databases, integrations and the screens that sit on top of them.</p>
+    </header>
+
+    <div class="skills-bento">
+      <article class="skill-card glass tilt rv sk-backend" style="--i:0">
+        <div class="sk-head"><span class="sk-icon"><svg><use href="#i-server"/></svg></span><div><h3>Backend Technologies</h3><p>Application logic and frameworks</p></div><span class="sk-count">08</span></div>
+        <ul class="chips">
+          <li><i>C#</i>C#</li>
+          <li><i>NC</i>ASP.NET Core</li>
+          <li><i>MV</i>ASP.NET MVC</li>
+          <li><i>WA</i>ASP.NET Web API</li>
+          <li><i>WF</i>ASP.NET Web Forms</li>
+          <li><i>WP</i>WPF</li>
+          <li><i>EF</i>Entity Framework</li>
+          <li><i>LQ</i>LINQ</li>
+        </ul>
+        <div class="sk-code" aria-hidden="true"><pre><span class="c">// LeaveController.cs</span>
+[<span class="t">HttpPost</span>(<span class="s">"approve"</span>), <span class="t">Authorize</span>]
+<span class="k">public async</span> <span class="t">Task</span>&lt;<span class="t">IActionResult</span>&gt; Approve(<span class="t">int</span> id)
+{
+    <span class="k">var</span> leave = <span class="k">await</span> _db.Leaves.FindAsync(id);
+    <span class="k">if</span> (leave <span class="k">is null</span>) <span class="k">return</span> NotFound();
+    leave.Status = <span class="t">LeaveStatus</span>.Approved;
+    _db.AuditLogs.Add(<span class="t">AuditLog</span>.For(leave, User));
+    <span class="k">await</span> _db.SaveChangesAsync();
+    <span class="k">await</span> _notify.PushAsync(leave);  <span class="c">// FCM + email</span>
+    <span class="k">return</span> Ok();
+}</pre></div>
+      </article>
+
+      <article class="skill-card glass tilt rv sk-db" style="--i:1">
+        <div class="sk-head"><span class="sk-icon"><svg><use href="#i-db"/></svg></span><div><h3>Database Technologies</h3><p>Design, querying and data movement</p></div><span class="sk-count">06</span></div>
+        <ul class="chips">
+          <li><i>MS</i>Microsoft SQL Server</li>
+          <li><i>SP</i>Stored Procedures</li>
+          <li><i>QO</i>Query Optimization</li>
+          <li><i>DD</i>Database Design</li>
+          <li><i>DI</i>Data Integration</li>
+          <li><i>PG</i>SQL Server → PostgreSQL data transfer</li>
+        </ul>
+      </article>
+
+      <article class="skill-card glass tilt rv sk-api" style="--i:2">
+        <div class="sk-head"><span class="sk-icon"><svg><use href="#i-plug"/></svg></span><div><h3>API &amp; Integration</h3><p>Connecting systems securely</p></div><span class="sk-count">06</span></div>
+        <ul class="chips">
+          <li><i>RE</i>REST API Development</li>
+          <li><i>3P</i>Third-party API Integration</li>
+          <li><i>HC</i>HttpClient</li>
+          <li><i>{}</i>JSON</li>
+          <li><i>AU</i>Authentication</li>
+          <li><i>TL</i>HTTPS / SSL / TLS</li>
+        </ul>
+      </article>
+
+      <article class="skill-card glass tilt rv sk-front" style="--i:3">
+        <div class="sk-head"><span class="sk-icon"><svg><use href="#i-layout"/></svg></span><div><h3>Frontend Technologies</h3><p>The screens on top of the API</p></div><span class="sk-count">05</span></div>
+        <ul class="chips">
+          <li><i>H5</i>HTML5</li>
+          <li><i>C3</i>CSS3</li>
+          <li><i>JS</i>JavaScript</li>
+          <li><i>JQ</i>jQuery</li>
+          <li><i>BS</i>Bootstrap</li>
+        </ul>
+      </article>
+
+      <article class="skill-card glass tilt rv sk-tools" style="--i:4">
+        <div class="sk-head"><span class="sk-icon"><svg><use href="#i-tools"/></svg></span><div><h3>Tools &amp; Platforms</h3><p>How I build, test and ship</p></div><span class="sk-count">05</span></div>
+        <ul class="chips">
+          <li><i>VS</i>Visual Studio</li>
+          <li><i>GH</i>GitHub</li>
+          <li><i>GD</i>GitHub Desktop</li>
+          <li><i>PM</i>Postman</li>
+          <li><i>ZC</i>Zoho CRM</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="prof glass rv">
+      <div class="prof-intro">
+        <h3>Core strengths</h3>
+        <p>Where I spend most of my working day. The levels reflect how much hands-on production work I have done with each area.</p>
+        <ul class="prof-legend"><li><i class="l3"></i>Advanced</li><li><i class="l2"></i>Strong</li><li><i class="l1"></i>Working</li></ul>
+      </div>
+      <ul class="bars">
+        <li style="--lvl:.92"><div><span>C# &amp; OOP</span><em>Advanced</em></div><b><i></i></b></li>
+        <li style="--lvl:.9"><div><span>ASP.NET Web API &amp; REST</span><em>Advanced</em></div><b><i></i></b></li>
+        <li style="--lvl:.88"><div><span>SQL Server, T-SQL &amp; stored procedures</span><em>Advanced</em></div><b><i></i></b></li>
+        <li style="--lvl:.85"><div><span>ASP.NET Core &amp; MVC</span><em>Advanced</em></div><b><i></i></b></li>
+        <li style="--lvl:.8"><div><span>Entity Framework &amp; LINQ</span><em>Strong</em></div><b><i></i></b></li>
+        <li style="--lvl:.8"><div><span>Third-party &amp; CRM integration</span><em>Strong</em></div><b><i></i></b></li>
+        <li style="--lvl:.62"><div><span>HTML, CSS, JavaScript &amp; jQuery</span><em>Working</em></div><b><i></i></b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERTISE ============ -->
+<section class="section section-tight" id="expertise" data-section="skills">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <p class="eyebrow"><span>03</span>Technical expertise</p>
+      <h2>Four things I do <span class="grad-text">really well.</span></h2>
+    </header>
+    <div class="expertise">
+      <article class="exp-card gborder rv" style="--i:0">
+        <span class="exp-no">01</span><svg class="ic-lg"><use href="#i-plug"/></svg>
+        <h3>API engineering</h3>
+        <p>RESTful Web APIs that mobile and web teams can rely on.</p>
+        <ul><li>Token-based authentication</li><li>Request validation and error handling</li><li>Postman and Swagger documentation</li></ul>
+      </article>
+      <article class="exp-card gborder rv" style="--i:1">
+        <span class="exp-no">02</span><svg class="ic-lg"><use href="#i-db"/></svg>
+        <h3>Database engineering</h3>
+        <p>SQL Server designs that stay fast and correct as data grows.</p>
+        <ul><li>Stored procedures, joins and indexing</li><li>Legacy data migration</li><li>SQL Server → PostgreSQL sync</li></ul>
+      </article>
+      <article class="exp-card gborder rv" style="--i:2">
+        <span class="exp-no">03</span><svg class="ic-lg"><use href="#i-bell"/></svg>
+        <h3>Integration and automation</h3>
+        <p>Systems that talk to each other without manual re-entry.</p>
+        <ul><li>Zoho CRM REST API</li><li>WhatsApp, SMS and email templates</li><li>Firebase push notifications</li></ul>
+      </article>
+      <article class="exp-card gborder rv" style="--i:3">
+        <span class="exp-no">04</span><svg class="ic-lg"><use href="#i-flow"/></svg>
+        <h3>Workflow and reporting</h3>
+        <p>Business processes modelled as clear, auditable software.</p>
+        <ul><li>Multi-stage approval workflows</li><li>Audit logging</li><li>Payslip and attendance reports</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section" id="experience" data-section="experience">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <p class="eyebrow"><span>04</span>Professional experience</p>
+      <h2>3.5+ years of <span class="grad-text">shipping backend systems.</span></h2>
+      <p class="sec-sub">From a SQL Server trainee to a .NET developer who owns integrations, APIs and data flows end to end.</p>
+    </header>
+
+    <ol class="timeline">
+      <li class="tl-line" aria-hidden="true"><i></i></li>
+
+      <li class="tl-item rv">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <article class="job glass">
+          <header class="job-head">
+            <div><h3>Kalyanamalai Pvt Ltd</h3><p class="job-role">.NET Developer</p></div>
+            <div class="job-meta"><time>May 2026 – Present</time><span class="now">Current</span><small>Chennai</small></div>
+          </header>
+          <p class="job-sum">Connects the web application with CRM, messaging channels and databases, and builds Admin Portal features.</p>
+          <ul class="ticks">
+            <li>Build new Admin Portal screens and improve existing modules with C#, ASP.NET and SQL Server, based on business requirements.</li>
+            <li>Integrated the <strong>Zoho CRM REST API</strong> so lead data is pushed automatically, which removed manual lead entry.</li>
+            <li>Automated <strong>WhatsApp, SMS and email</strong> template notifications that fire on lead updates and status changes.</li>
+            <li>Build and consume third-party Web APIs with request validation and error handling.</li>
+            <li>Built <strong>SQL Server → PostgreSQL</strong> data sync through APIs, mapping API fields to columns so data stays consistent.</li>
+          </ul>
+          <div class="mods">
+            <div class="mod"><h4>Zoho CRM integration</h4><div class="flow"><span style="--d:0s">Web app</span><span style="--d:.4s">REST API</span><span style="--d:.8s">Zoho CRM</span></div></div>
+            <div class="mod"><h4>Notification templates</h4><div class="flow"><span style="--d:0s">Lead event</span><span style="--d:.4s">Template</span><span style="--d:.8s">WhatsApp / Email</span></div></div>
+            <div class="mod"><h4>Third-party API sync</h4><div class="flow"><span style="--d:0s">SQL Server</span><span style="--d:.4s">API mapping</span><span style="--d:.8s">PostgreSQL</span></div></div>
+            <div class="mod"><h4>Admin Portal</h4><div class="flow"><span style="--d:0s">Requirement</span><span style="--d:.4s">Screen</span><span style="--d:.8s">Release</span></div></div>
+          </div>
+          <ul class="tags"><li>C#</li><li>ASP.NET</li><li>SQL Server</li><li>PostgreSQL</li><li>Zoho CRM</li><li>REST</li><li>GitHub Desktop</li></ul>
+        </article>
+      </li>
+
+      <li class="tl-item rv">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <article class="job glass">
+          <header class="job-head">
+            <div><h3>Saneforce</h3><p class="job-role">.NET Backend Developer</p></div>
+            <div class="job-meta"><time>Sep 2024 – May 2026</time><small>Chennai</small></div>
+          </header>
+          <p class="job-sum">Built the HRMS and payroll platform: web modules, mobile app APIs and daily data sharing.</p>
+          <ul class="ticks">
+            <li>Designed and delivered <strong>4 core ASP.NET MVC modules</strong> (Payroll, Attendance, Leave, WFH/OD) with C# and Entity Framework, used daily across the organisation.</li>
+            <li>Built <strong>multi-stage approval workflows</strong> (request, approve, reject) with SQL Server-backed audit logging.</li>
+            <li>Built, secured and deployed <strong>token-authenticated REST APIs</strong> for the Android and iOS apps.</li>
+            <li>Integrated <strong>Firebase Cloud Messaging</strong> push and email alerts for leave status changes, which removed manual follow-up.</li>
+            <li>Rewrote validation and reporting logic with <strong>LINQ and stored procedures</strong>, which reduced payroll discrepancies in monthly reconciliation.</li>
+            <li>Tested and documented APIs with Postman and Swagger, and acted as functional analyst for ad-hoc feature requests.</li>
+          </ul>
+          <div class="mods">
+            <div class="mod"><h4>HRMS workflow</h4><div class="flow"><span style="--d:0s">Request</span><span style="--d:.4s">Approve / Reject</span><span style="--d:.8s">Audit log</span></div></div>
+            <div class="mod"><h4>Payroll</h4><div class="flow"><span style="--d:0s">Attendance</span><span style="--d:.4s">Payroll</span><span style="--d:.8s">Payslip</span></div></div>
+            <div class="mod"><h4>App APIs</h4><div class="flow"><span style="--d:0s">Android / iOS / Desktop</span><span style="--d:.4s">Token auth</span><span style="--d:.8s">Web API</span></div></div>
+            <div class="mod"><h4>Daily payroll data sharing</h4><div class="flow"><span style="--d:0s">Payroll DB</span><span style="--d:.4s">Sync API</span><span style="--d:.8s">Pharma team software</span></div></div>
+          </div>
+          <ul class="tags"><li>ASP.NET MVC</li><li>Web API</li><li>Entity Framework</li><li>LINQ</li><li>SQL Server</li><li>FCM</li><li>Swagger</li></ul>
+        </article>
+      </li>
+
+      <li class="tl-item rv">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <article class="job glass">
+          <header class="job-head">
+            <div><h3>Preethi Kitchen Appliances</h3><p class="job-role">.NET Software Engineer</p></div>
+            <div class="job-meta"><time>Mar 2023 – Jun 2024</time><small>Chennai</small></div>
+          </header>
+          <p class="job-sum">Built travel, distribution and support systems used by internal business teams.</p>
+          <ul class="ticks">
+            <li>Built <strong>ASP.NET Core MVC</strong> applications with C#, Entity Framework and LINQ: master, transaction and stock-summary screens.</li>
+            <li>Developed backend features for the <strong>Versuni DMS</strong> and the <strong>Travel Management System</strong>.</li>
+            <li>Implemented a ticketing system on ASP.NET and SQL Server, and led a <strong>legacy data migration with zero data loss</strong>.</li>
+            <li>Optimised SQL Server joins and indexes based on stakeholder feedback, which made screens load faster.</li>
+          </ul>
+          <div class="mods">
+            <div class="mod"><h4>VTMS travel portal</h4><div class="flow"><span style="--d:0s">Employee</span><span style="--d:.4s">Ticket booking</span><span style="--d:.8s">Travel team</span></div></div>
+            <div class="mod"><h4>VDMS distribution</h4><div class="flow"><span style="--d:0s">Distributor data</span><span style="--d:.4s">VDMS</span><span style="--d:.8s">Third-party sites</span></div></div>
+            <div class="mod"><h4>Ticketing system</h4><div class="flow"><span style="--d:0s">Issue</span><span style="--d:.4s">Assign</span><span style="--d:.8s">Resolve</span></div></div>
+            <div class="mod"><h4>Data migration</h4><div class="flow"><span style="--d:0s">Legacy DB</span><span style="--d:.4s">New schema</span><span style="--d:.8s">Zero loss</span></div></div>
+          </div>
+          <ul class="tags"><li>ASP.NET Core MVC</li><li>C#</li><li>Entity Framework</li><li>LINQ</li><li>SQL Server</li></ul>
+        </article>
+      </li>
+
+      <li class="tl-item rv">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <article class="job glass">
+          <header class="job-head">
+            <div><h3>Allsec Technologies</h3><p class="job-role">Software Engineer Trainee (SQL Server / .NET)</p></div>
+            <div class="job-meta"><time>Apr 2022 – Oct 2022</time><small>Velachery, Chennai</small></div>
+          </header>
+          <p class="job-sum">Started my career on payroll and registration systems.</p>
+          <ul class="ticks">
+            <li>Built payroll and registration forms with <strong>WPF and ASP.NET Web Forms</strong> on SQL Server, based on client requirements.</li>
+            <li>Kept SQL Server data intact through regular audits, backups and access-control reviews.</li>
+            <li>Optimised slow queries and stored procedures, which made report generation more reliable and faster.</li>
+          </ul>
+          <div class="mods mods-1">
+            <div class="mod"><h4>Payroll forms</h4><div class="flow"><span style="--d:0s">WPF / Web Forms</span><span style="--d:.4s">ADO.NET</span><span style="--d:.8s">SQL Server</span></div></div>
+          </div>
+          <ul class="tags"><li>WPF</li><li>Web Forms</li><li>ADO.NET</li><li>SQL Server</li></ul>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="projects" data-section="projects">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <p class="eyebrow"><span>05</span>Projects &amp; technical work</p>
+      <h2>Real systems, <span class="grad-text">real users.</span></h2>
+      <p class="sec-sub">These are production projects from my roles. Each card shows what the project is, what I built and the problem it solved.</p>
+    </header>
+
+    <div class="projects">
+      <article class="proj glass tilt rv" style="--i:0">
+        <div class="proj-glare" aria-hidden="true"></div>
+        <header><span class="proj-org">Kalyanamalai</span><span class="proj-no">P/01</span></header>
+        <h3>Zoho CRM Lead Automation &amp; Messaging</h3>
+        <p class="proj-ov">Connects the company’s web application and Admin Portal to Zoho CRM and customer messaging channels.</p>
+        <dl class="proj-dl">
+          <div><dt>My contribution</dt><dd>Integrated the Zoho CRM REST API and built the event-driven WhatsApp, SMS and email template notifications.</dd></div>
+          <div><dt>Key features</dt><dd><ul><li>Automatic lead push to CRM</li><li>Templates triggered by lead events</li><li>Status-change notifications</li></ul></dd></div>
+        </dl>
+        <p class="proj-ch"><b>Challenge solved</b>Leads used to be typed into the CRM by hand. Now they sync automatically and CRM records stay up to date.</p>
+        <ul class="tags"><li>C#</li><li>ASP.NET</li><li>Zoho CRM API</li><li>REST</li><li>JSON</li><li>SQL Server</li></ul>
+      </article>
+
+      <article class="proj glass tilt rv" style="--i:1">
+        <div class="proj-glare" aria-hidden="true"></div>
+        <header><span class="proj-org">Kalyanamalai</span><span class="proj-no">P/02</span></header>
+        <h3>SQL Server → PostgreSQL Data Sync</h3>
+        <p class="proj-ov">An API-driven sync that keeps data consistent between the SQL Server backend and a PostgreSQL-backed system.</p>
+        <dl class="proj-dl">
+          <div><dt>My contribution</dt><dd>Built the sync through Web APIs and the mapping of API field names to PostgreSQL columns.</dd></div>
+          <div><dt>Key features</dt><dd><ul><li>Field-to-column mapping layer</li><li>Request validation and error handling</li><li>Consistent backend and frontend data</li></ul></dd></div>
+        </dl>
+        <p class="proj-ch"><b>Challenge solved</b>The two databases used different schemas and naming. An explicit mapping layer keeps the data intact across both engines.</p>
+        <ul class="tags"><li>C#</li><li>Web API</li><li>HttpClient</li><li>SQL Server</li><li>PostgreSQL</li><li>JSON</li></ul>
+      </article>
+
+      <article class="proj glass tilt rv" style="--i:2">
+        <div class="proj-glare" aria-hidden="true"></div>
+        <header><span class="proj-org">Saneforce</span><span class="proj-no">P/03</span></header>
+        <h3>HRMS &amp; Payroll Suite</h3>
+        <p class="proj-ov">An organisation-wide HR platform for attendance, leave, WFH/OD and payroll, used every day.</p>
+        <dl class="proj-dl">
+          <div><dt>My contribution</dt><dd>Designed and delivered 4 core ASP.NET MVC modules, the approval workflows and the payslip system screens, end to end.</dd></div>
+          <div><dt>Key features</dt><dd><ul><li>Request, approve and reject with an audit log</li><li>Month-wise and full-year payslips</li><li>Date-wise and monthly attendance reports</li></ul></dd></div>
+        </dl>
+        <p class="proj-ch"><b>Challenge solved</b>Monthly reconciliation kept finding payroll discrepancies. I rewrote the validation in LINQ and stored procedures, and fewer discrepancies came up.</p>
+        <ul class="tags"><li>ASP.NET MVC</li><li>C#</li><li>Entity Framework</li><li>LINQ</li><li>Stored Procedures</li><li>SQL Server</li></ul>
+      </article>
+
+      <article class="proj glass tilt rv" style="--i:3">
+        <div class="proj-glare" aria-hidden="true"></div>
+        <header><span class="proj-org">Saneforce</span><span class="proj-no">P/04</span></header>
+        <h3>Mobile App APIs &amp; Payroll Data Sharing</h3>
+        <p class="proj-ov">Secure Web APIs behind the Android, iOS and desktop apps, plus a daily payroll feed to the pharma team’s software.</p>
+        <dl class="proj-dl">
+          <div><dt>My contribution</dt><dd>Built, secured and deployed the APIs, integrated FCM push and email alerts, and built the daily sync API.</dd></div>
+          <div><dt>Key features</dt><dd><ul><li>Token-based authentication</li><li>Attendance, forms and declaration APIs</li><li>Push and email on every leave status</li></ul></dd></div>
+        </dl>
+        <p class="proj-ch"><b>Challenge solved</b>Leave status used to need manual follow-up. Automatic push and email alerts now reach users and admins as soon as the status changes.</p>
+        <ul class="tags"><li>ASP.NET Web API</li><li>Token auth</li><li>FCM</li><li>Postman</li><li>Swagger</li></ul>
+      </article>
+
+      <article class="proj glass tilt rv" style="--i:4">
+        <div class="proj-glare" aria-hidden="true"></div>
+        <header><span class="proj-org">Preethi Kitchen Appliances</span><span class="proj-no">P/05</span></header>
+        <h3>VTMS: Travel Management System</h3>
+        <p class="proj-ov">A portal where employees request travel tickets and the travel team handles the bookings.</p>
+        <dl class="proj-dl">
+          <div><dt>My contribution</dt><dd>Developed backend features and the master and transaction screens with ASP.NET Core MVC.</dd></div>
+          <div><dt>Key features</dt><dd><ul><li>Employee travel requests</li><li>Ticket booking flow</li><li>Travel team handling</li></ul></dd></div>
+        </dl>
+        <p class="proj-ch"><b>Challenge solved</b>Employee requests and travel-team bookings now run through one tracked application flow.</p>
+        <ul class="tags"><li>ASP.NET Core MVC</li><li>C#</li><li>Entity Framework</li><li>SQL Server</li></ul>
+      </article>
+
+      <article class="proj glass tilt rv" style="--i:5">
+        <div class="proj-glare" aria-hidden="true"></div>
+        <header><span class="proj-org">Preethi Kitchen Appliances</span><span class="proj-no">P/06</span></header>
+        <h3>VDMS Distribution &amp; Ticketing System</h3>
+        <p class="proj-ov">The Versuni distribution management system, which checks data against third-party sites, plus an internal issue-tracking system.</p>
+        <dl class="proj-dl">
+          <div><dt>My contribution</dt><dd>Built the backend features and the ticketing system, and led the legacy data migration.</dd></div>
+          <div><dt>Key features</dt><dd><ul><li>Distributor data management</li><li>Stock-summary screens</li><li>Issue assign and resolve flow</li></ul></dd></div>
+        </dl>
+        <p class="proj-ch"><b>Challenge solved</b>Moved legacy data to a redesigned schema with zero data loss, and tuned joins and indexes so screens load faster.</p>
+        <ul class="tags"><li>ASP.NET</li><li>C#</li><li>LINQ</li><li>SQL Server</li><li>Indexing</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACHIEVEMENTS & HIGHLIGHTS ============ -->
+<section class="section section-tight" id="achievements" data-section="projects">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <p class="eyebrow"><span>06</span>Achievements &amp; career highlights</p>
+      <h2>Outcomes, <span class="grad-text">not just output.</span></h2>
+    </header>
+
+    <div class="highlights glass rv">
+      <div class="hl"><b data-count="3.5" data-suffix="+">3.5+</b><span>Years of .NET development</span></div>
+      <div class="hl"><b data-count="4">4</b><span>Companies</span></div>
+      <div class="hl"><b data-count="4">4</b><span>Core modules used org-wide</span></div>
+      <div class="hl"><b data-count="0">0</b><span>Data lost in legacy migration</span></div>
+    </div>
+
+    <div class="ach-grid">
+      <article class="ach glass rv" style="--i:0"><svg class="ic-lg"><use href="#i-bolt"/></svg><h3>Removed manual lead entry</h3><p>Zoho CRM lead push now runs automatically from the web application.</p></article>
+      <article class="ach glass rv" style="--i:1"><svg class="ic-lg"><use href="#i-flow"/></svg><h3>4 HR modules delivered</h3><p>Payroll, Attendance, Leave and WFH/OD, used daily across the organisation.</p></article>
+      <article class="ach glass rv" style="--i:2"><svg class="ic-lg"><use href="#i-shield"/></svg><h3>Zero-loss data migration</h3><p>Led the move of legacy data to a redesigned schema.</p></article>
+      <article class="ach glass rv" style="--i:3"><svg class="ic-lg"><use href="#i-check"/></svg><h3>Fewer payroll discrepancies</h3><p>Rewrote validation and reporting with LINQ and stored procedures.</p></article>
+      <article class="ach glass rv" style="--i:4"><svg class="ic-lg"><use href="#i-bell"/></svg><h3>No more manual follow-up</h3><p>Automated FCM push and email alerts for every leave status.</p></article>
+      <article class="ach glass rv" style="--i:5"><svg class="ic-lg"><use href="#i-chart"/></svg><h3>Faster screens</h3><p>Tuned SQL Server joins and indexes based on stakeholder feedback.</p></article>
+    </div>
+
+    <div class="path rv">
+      <h3>Career path</h3>
+      <ol>
+        <li><time>2022</time><b>Software Engineer Trainee</b><span>Allsec Technologies</span></li>
+        <li><time>2023</time><b>.NET Software Engineer</b><span>Preethi Kitchen Appliances</span></li>
+        <li><time>2024</time><b>.NET Backend Developer</b><span>Saneforce</span></li>
+        <li><time>2026</time><b>.NET Developer</b><span>Kalyanamalai Pvt Ltd</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPROACH ============ -->
+<section class="section section-tight" id="approach" data-section="projects">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <p class="eyebrow"><span>07</span>Development approach</p>
+      <h2>How a feature goes <span class="grad-text">from request to release.</span></h2>
+    </header>
+    <ol class="steps">
+      <li class="step glass rv" style="--i:0"><span class="step-no">01</span><h3>Understand</h3><p>Requirement analysis and functional specs, written with the people who use the system.</p></li>
+      <li class="step glass rv" style="--i:1"><span class="step-no">02</span><h3>Model the data</h3><p>Tables, keys, indexes and stored procedures designed before any screen.</p></li>
+      <li class="step glass rv" style="--i:2"><span class="step-no">03</span><h3>Build the API</h3><p>Clean C# services with validation, error handling and token auth.</p></li>
+      <li class="step glass rv" style="--i:3"><span class="step-no">04</span><h3>Integrate</h3><p>CRM, third-party APIs and notifications wired to real business events.</p></li>
+      <li class="step glass rv" style="--i:4"><span class="step-no">05</span><h3>Test &amp; document</h3><p>Every endpoint checked in Postman and documented in Swagger.</p></li>
+      <li class="step glass rv" style="--i:5"><span class="step-no">06</span><h3>Ship &amp; improve</h3><p>Feature branches, pull requests, code review, then debugging and tuning in production.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section class="section" id="education" data-section="education">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <p class="eyebrow"><span>08</span>Education</p>
+      <h2>Where it <span class="grad-text">started.</span></h2>
+    </header>
+    <div class="edu">
+      <article class="edu-card gborder edu-main rv" style="--i:0">
+        <span class="edu-icon"><svg><use href="#i-cap"/></svg></span>
+        <div>
+          <time>2019 – 2021</time>
+          <h3>B.Sc. Computer Science</h3>
+          <p class="edu-inst">Nazareth College of Arts &amp; Science</p>
+          <p class="edu-loc"><svg class="ic"><use href="#i-pin"/></svg>Avadi, Chennai</p>
+        </div>
+        <span class="edu-score"><b>76.4%</b><small>Score</small></span>
+      </article>
+      <article class="edu-card glass rv" style="--i:1">
+        <span class="edu-icon"><svg><use href="#i-book"/></svg></span>
+        <div>
+          <time>2018</time>
+          <h3>HSC (12th Standard)</h3>
+          <p class="edu-inst">DRBCCC Higher Secondary School</p>
+          <p class="edu-loc"><svg class="ic"><use href="#i-pin"/></svg>Perambur, Chennai</p>
+        </div>
+      </article>
+      <article class="edu-card glass rv" style="--i:2">
+        <span class="edu-icon"><svg><use href="#i-book"/></svg></span>
+        <div>
+          <time>2016</time>
+          <h3>SSLC (10th Standard)</h3>
+          <p class="edu-inst">Everwin Matriculation Higher Secondary School</p>
+          <p class="edu-loc"><svg class="ic"><use href="#i-pin"/></svg>Kolathur, Chennai</p>
+        </div>
+      </article>
+      <article class="edu-card glass rv" style="--i:3">
+        <span class="edu-icon"><svg><use href="#i-lang"/></svg></span>
+        <div>
+          <time>Languages</time>
+          <h3>Tamil &amp; English</h3>
+          <p class="edu-inst">Tamil (native), English (professional proficiency)</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact" data-section="contact">
+  <div class="wrap">
+    <div class="contact gborder spin rv">
+      <div class="contact-copy">
+        <p class="eyebrow"><span>09</span>Contact</p>
+        <h2>Let’s build something <span class="grad-text">reliable together.</span></h2>
+        <p class="lead">I’m open to .NET Developer and Backend Developer roles in Chennai. If your team needs someone who can own APIs, databases and integrations, I’d like to hear from you.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary magnetic" href="mailto:vikneshv461@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>Email me</a>
+          <a class="btn btn-ghost magnetic" href="Pdf/Viknesh_H_DotNet_Developer_Resume (1).pdf" download><svg class="ic"><use href="#i-download"/></svg>Download resume</a>
+        </div>
+      </div>
+      <ul class="contact-list">
+        <li>
+          <span class="c-ic"><svg><use href="#i-mail"/></svg></span>
+          <div><small>Email</small><a href="mailto:vikneshv461@gmail.com">vikneshv461@gmail.com</a></div>
+          <button class="copy" type="button" data-copy="vikneshv461@gmail.com" aria-label="Copy email address"><svg><use href="#i-copy"/></svg></button>
+        </li>
+        <li>
+          <span class="c-ic"><svg><use href="#i-phone"/></svg></span>
+          <div><small>Phone</small><a href="tel:+918939289564">+91 89392 89564</a></div>
+          <button class="copy" type="button" data-copy="+91 89392 89564" aria-label="Copy phone number"><svg><use href="#i-copy"/></svg></button>
+        </li>
+        <li>
+          <span class="c-ic"><svg><use href="#i-pin"/></svg></span>
+          <div><small>Location</small><span>No 47 Redhills Main Road Kathirvedhu, Chennai, India</span></div>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="#home"><span class="brand-mark">VH</span><span class="brand-txt">Viknesh H<small>.NET Backend Developer</small></span></a>
+      <p class="foot-note">C#, ASP.NET Core, Web API and SQL Server. I build backends that keep business data moving.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </nav>
+    <address>
+      <a href="mailto:vikneshv461@gmail.com">vikneshv461@gmail.com</a>
+      <a href="tel:+918939289564">+91 89392 89564</a>
+      <span>47 Balaji Nagar, Redhills Main Road, Chennai</span>
+    </address>
+  </div>
+  <div class="wrap foot-bottom"><span>© <span id="year">2026</span> Viknesh H. All rights reserved.</span><span class="mono">Built with HTML, CSS &amp; vanilla JS. No frameworks.</span></div>
+</footer>
+
+<a class="to-top" href="#home" aria-label="Back to top">
+  <svg class="ring-svg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="ring-fg" cx="24" cy="24" r="21"/></svg>
+  <svg class="ic"><use href="#i-up"/></svg>
+</a>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
